@@ -8,17 +8,15 @@ manage equipment records and inventory.
 
 ## Technologies
 
-- React
-- Node.js
-- Express.js
+- Python
+- Django
+- Django REST Framework
 - SQLite
-- Sequelize
-- Passport.js
+- Bootstrap 5
+- HTML, CSS and JavaScript
+- Django Authentication
 
 ## Course
 
 Advanced Web Frameworks - Full-Stack Application Project
 
-## Project Status
-
-Under development.

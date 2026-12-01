@@ -27,3 +27,18 @@ coverage/
 # Operating system files
 .DS_Store
 Thumbs.db
+
+
+# Python virtual environment
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Django database
+db.sqlite3
+
+# Collected static files
+staticfiles/
