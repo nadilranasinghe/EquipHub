@@ -20,3 +20,27 @@ manage equipment records and inventory.
 
 Advanced Web Frameworks - Full-Stack Application Project
 
+## Database Setup
+
+Generate database migrations:
+
+    python manage.py makemigrations
+
+Apply database migrations:
+
+    python manage.py migrate
+
+Populate the database with sample equipment:
+
+    python manage.py seed_data
+
+Create an administrator account:
+
+    python manage.py createsuperuser
+
+The sample database includes five equipment categories
+and twelve equipment records. The seeding command can
+be rerun without duplicating the initial sample records.
+
+Administrator and student accounts must be created
+separately. Passwords are not stored in the source code.
