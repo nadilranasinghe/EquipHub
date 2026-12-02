@@ -33,4 +33,21 @@ urlpatterns = [
     name="equipment_detail"
     ),   
     path("my-loans/", views.my_loans, name="my_loans"),
+    path(
+        "manage/equipment/",
+        views.manage_equipment,
+        name="manage_equipment"
+    ),
+
+    path(
+        "manage/categories/",
+        views.manage_categories,
+        name="manage_categories"
+    ),
+
+    path(
+        "manage/loans/",
+        views.manage_loans,
+        name="manage_loans"
+    ),
 ]

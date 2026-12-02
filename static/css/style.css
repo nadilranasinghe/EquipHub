@@ -192,3 +192,41 @@ button:focus-visible {
         width: 100%;
     }
 }
+
+/* Administrator dashboard */
+
+.admin-stat-card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.admin-stat-card .card-body {
+    padding: 24px;
+}
+
+.admin-stat-card h2 {
+    color: #64748b;
+}
+
+.admin-stat-card p {
+    margin-bottom: 0;
+}
+
+.table thead th {
+    background-color: #102a43;
+    color: #ffffff;
+    white-space: nowrap;
+}
+
+.table td {
+    vertical-align: middle;
+}
+
+.table td:last-child {
+    white-space: nowrap;
+}
+
+#notification {
+    overflow-wrap: anywhere;
+}

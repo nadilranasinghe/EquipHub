@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Manage Categories | EquipHub{% endblock %}
+
+{% block content %}
+
+<a href="{% url 'admin_dashboard' %}"
+   class="btn btn-outline-secondary mb-3">
+    &larr; Admin Dashboard
+</a>
+
+<h1 class="fw-bold mb-4">Manage Categories</h1>
+
+<div id="notification"
+     class="alert d-none"
+     role="alert">
+</div>
+
+<section class="card shadow-sm mb-4">
+
+    <div class="card-body">
+
+        <h2 id="form-title" class="h5">
+            Add Category
+        </h2>
+
+        <form id="category-form">
+
+            {% csrf_token %}
+
+            <input type="hidden" id="category-id">
+
+            <label for="category-name"
+                   class="form-label">
+                Category Name
+            </label>
+
+            <input type="text"
+                   id="category-name"
+                   class="form-control mb-3"
+                   maxlength="100"
+                   required>
+
+            <button type="submit"
+                    id="save-button"
+                    class="btn btn-primary">
+                Save Category
+            </button>
+
+            <button type="button"
+                    id="cancel-button"
+                    class="btn btn-outline-secondary">
+                Clear Form
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+<section class="card shadow-sm">
+
+    <div class="card-body">
+
+        <h2 class="h5">Existing Categories</h2>
+
+        <div class="table-responsive">
+
+            <table class="table table-hover align-middle">
+
+                <thead>
+                    <tr>
+                        <th scope="col">ID</th>
+                        <th scope="col">Name</th>
+                        <th scope="col">Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="category-table">
+                    <tr>
+                        <td colspan="3">Loading categories...</td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'js/admin_api.js' %}"></script>
+<script src="{% static 'js/manage_categories.js' %}"></script>
+{% endblock %}

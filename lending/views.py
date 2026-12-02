@@ -1,6 +1,9 @@
 from django.shortcuts import render
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
+from django.db.models import Sum
+from django.utils import timezone
+from .models import Category, Equipment, Loan
 
 
 def home(request):
@@ -21,14 +24,45 @@ def dashboard(request):
 @login_required
 def admin_dashboard(request):
     """
-    Display the administrator-only dashboard.
+    Display inventory and loan statistics to administrators.
     """
-    if not request.user.is_staff:
-        raise PermissionDenied(
-            "You do not have permission to access this page."
-        )
 
-    return render(request, "lending/admin_dashboard.html")
+    if not request.user.is_staff:
+        raise PermissionDenied
+
+    inventory = Equipment.objects.aggregate(
+        total=Sum("total_quantity"),
+        available=Sum("available_quantity")
+    )
+
+    context = {
+        "category_count": Category.objects.count(),
+
+        "equipment_count": Equipment.objects.count(),
+
+        "total_units": inventory["total"] or 0,
+
+        "available_units": inventory["available"] or 0,
+
+        "active_loans": Loan.objects.filter(
+            status=Loan.Status.ACTIVE
+        ).count(),
+
+        "returned_loans": Loan.objects.filter(
+            status=Loan.Status.RETURNED
+        ).count(),
+
+        "overdue_loans": Loan.objects.filter(
+            status=Loan.Status.ACTIVE,
+            due_date__lt=timezone.now()
+        ).count(),
+    }
+
+    return render(
+        request,
+        "lending/admin_dashboard.html",
+        context
+    )
 
 @login_required
 def catalogue(request):
@@ -54,3 +88,53 @@ def my_loans(request):
     Display the authenticated user's equipment loans.
     """
     return render(request, "lending/my_loans.html")
+
+@login_required
+def manage_equipment(request):
+    """
+    Allow administrators to manage equipment.
+    """
+
+    if not request.user.is_staff:
+        raise PermissionDenied
+
+    return render(
+        request,
+        "lending/manage_equipment.html"
+    )
+
+
+@login_required
+def manage_categories(request):
+    """
+    Allow administrators to manage equipment categories.
+    """
+
+    if not request.user.is_staff:
+        raise PermissionDenied
+
+    return render(
+        request,
+        "lending/manage_categories.html"
+    )
+
+
+@login_required
+def manage_loans(request):
+    """
+    Allow administrators to monitor all equipment loans.
+    """
+
+    if not request.user.is_staff:
+        raise PermissionDenied
+
+    loans = Loan.objects.select_related(
+        "user",
+        "equipment"
+    ).order_by("-borrow_date")
+
+    return render(
+        request,
+        "lending/manage_loans.html",
+        {"loans": loans}
+    )
