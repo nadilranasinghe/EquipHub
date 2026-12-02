@@ -27,4 +27,5 @@ urlpatterns = [
         views.admin_dashboard,
         name="admin_dashboard"
     ),
+    path("catalogue/", views.catalogue, name="catalogue"),
 ]

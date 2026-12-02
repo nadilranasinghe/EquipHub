@@ -68,3 +68,46 @@ button:focus-visible {
         transform: none;
     }
 }
+
+/* Equipment catalogue cards */
+
+.equipment-card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s ease;
+}
+
+.equipment-card:hover {
+    transform: translateY(-4px);
+}
+
+.equipment-card .card-body {
+    padding: 24px;
+}
+
+.equipment-card h2 {
+    color: #102a43;
+}
+
+.equipment-card .badge {
+    font-size: 0.8rem;
+}
+
+#results-count {
+    font-weight: 500;
+}
+
+#page-info {
+    font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .equipment-card {
+        transition: none;
+    }
+
+    .equipment-card:hover {
+        transform: none;
+    }
+}

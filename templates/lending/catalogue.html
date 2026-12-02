@@ -1,0 +1,165 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Equipment Catalogue | EquipHub{% endblock %}
+
+{% block content %}
+
+<section class="mb-4">
+    <h1 class="fw-bold">Equipment Catalogue</h1>
+    <p class="text-muted">
+        Browse and search equipment available for borrowing.
+    </p>
+</section>
+
+<!-- Search and filter controls -->
+<section class="card shadow-sm mb-4">
+    <div class="card-body">
+
+        <form id="filter-form" class="row g-3">
+
+            <div class="col-md-4">
+                <label for="search-input" class="form-label">
+                    Search equipment
+                </label>
+
+                <input
+                    type="search"
+                    id="search-input"
+                    class="form-control"
+                    placeholder="Search by name..."
+                >
+            </div>
+
+            <div class="col-md-3">
+                <label for="category-filter" class="form-label">
+                    Category
+                </label>
+
+                <select id="category-filter" class="form-select">
+                    <option value="">All categories</option>
+                </select>
+            </div>
+
+            <div class="col-md-3">
+                <label for="availability-filter" class="form-label">
+                    Availability
+                </label>
+
+                <select id="availability-filter" class="form-select">
+                    <option value="">All equipment</option>
+                    <option value="true">Available</option>
+                    <option value="false">Out of stock</option>
+                </select>
+            </div>
+
+            <div class="col-md-2">
+                <label for="ordering-filter" class="form-label">
+                    Sort by
+                </label>
+
+                <select id="ordering-filter" class="form-select">
+                    <option value="name">Name A-Z</option>
+                    <option value="-name">Name Z-A</option>
+                    <option value="-available_quantity">
+                        Most available
+                    </option>
+                    <option value="-created_at">Newest</option>
+                </select>
+            </div>
+
+            <div class="col-12">
+                <button type="submit" class="btn btn-primary">
+                    Apply Filters
+                </button>
+
+                <button
+                    type="button"
+                    id="reset-button"
+                    class="btn btn-outline-secondary"
+                >
+                    Reset
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+</section>
+
+<!-- Loading state -->
+<div id="loading-state"
+     class="text-center py-5 d-none"
+     role="status">
+
+    <div class="spinner-border text-primary"></div>
+
+    <p class="mt-3">Loading equipment...</p>
+
+</div>
+
+<!-- Error state -->
+<div id="error-state"
+     class="alert alert-danger d-none"
+     role="alert">
+</div>
+
+<!-- Empty state -->
+<div id="empty-state"
+     class="alert alert-info d-none"
+     role="status">
+
+    No equipment matches your search.
+
+</div>
+
+<!-- Results count -->
+<p id="results-count"
+   class="text-muted"
+   aria-live="polite">
+</p>
+
+<!-- Dynamic equipment cards -->
+<section
+    id="equipment-list"
+    class="row g-4"
+    aria-label="Equipment results">
+</section>
+
+<!-- Pagination -->
+<nav
+    class="mt-4"
+    aria-label="Equipment pagination">
+
+    <div class="d-flex justify-content-center
+                align-items-center gap-3">
+
+        <button
+            id="previous-button"
+            class="btn btn-outline-primary"
+            disabled>
+            Previous
+        </button>
+
+        <span id="page-info" aria-live="polite">
+            Page 1
+        </span>
+
+        <button
+            id="next-button"
+            class="btn btn-outline-primary"
+            disabled>
+            Next
+        </button>
+
+    </div>
+
+</nav>
+
+{% endblock %}
+
+{% block scripts %}
+
+<script src="{% static 'js/catalogue.js' %}"></script>
+
+{% endblock %}

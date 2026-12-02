@@ -29,3 +29,10 @@ def admin_dashboard(request):
         )
 
     return render(request, "lending/admin_dashboard.html")
+
+@login_required
+def catalogue(request):
+    """
+    Display the equipment catalogue for authenticated users.
+    """
+    return render(request, "lending/catalogue.html")
