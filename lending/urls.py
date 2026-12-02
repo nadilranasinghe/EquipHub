@@ -27,5 +27,9 @@ urlpatterns = [
         views.admin_dashboard,
         name="admin_dashboard"
     ),
-    path("catalogue/", views.catalogue, name="catalogue"),
+    path("catalogue/", views.catalogue, name="catalogue"),path(
+    "equipment/<int:equipment_id>/",
+    views.equipment_detail,
+    name="equipment_detail"
+    ),   
 ]

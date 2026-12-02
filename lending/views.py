@@ -36,3 +36,14 @@ def catalogue(request):
     Display the equipment catalogue for authenticated users.
     """
     return render(request, "lending/catalogue.html")
+
+@login_required
+def equipment_detail(request, equipment_id):
+    """
+    Display the details of an individual equipment record.
+    """
+    return render(
+        request,
+        "lending/equipment_detail.html",
+        {"equipment_id": equipment_id}
+    )

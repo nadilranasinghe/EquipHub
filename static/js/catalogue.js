@@ -179,16 +179,13 @@ document.addEventListener("DOMContentLoaded", () => {
             `${equipment.available_quantity} of ` +
             `${equipment.total_quantity} units available`;
 
-        const button = document.createElement("button");
-
-        button.className = "btn btn-primary mt-auto";
-        button.type = "button";
-
-        button.textContent = equipment.is_available
-            ? "View Details (Coming Soon)"
-            : "Unavailable";
-
+        const button = document.createElement("a");
         
+        button.className = "btn btn-primary mt-auto";
+        
+        button.href = `/equipment/${equipment.id}/`;
+        
+        button.textContent = "View Details";
         button.disabled = true;
 
         body.append(

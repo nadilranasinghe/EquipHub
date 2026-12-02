@@ -1,0 +1,144 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Equipment Details | EquipHub{% endblock %}
+
+{% block content %}
+
+<a href="{% url 'catalogue' %}"
+   class="btn btn-outline-secondary mb-4">
+    &larr; Back to Catalogue
+</a>
+
+<div id="loading-state"
+     class="text-center py-5"
+     role="status">
+
+    <div class="spinner-border text-primary"></div>
+
+    <p class="mt-3">Loading equipment details...</p>
+
+</div>
+
+<div id="error-state"
+     class="alert alert-danger d-none"
+     role="alert">
+</div>
+
+<div id="success-state"
+     class="alert alert-success d-none"
+     role="status"
+     aria-live="polite">
+</div>
+
+<section id="equipment-details"
+         data-equipment-id="{{ equipment_id }}"
+         class="card shadow-sm equipment-detail-card d-none">
+
+    <div class="card-body p-4 p-md-5">
+
+        <p id="equipment-category"
+           class="text-muted mb-2">
+        </p>
+
+        <h1 id="equipment-name"
+            class="fw-bold mb-3">
+        </h1>
+
+        <span id="availability-badge"
+              class="badge mb-4">
+        </span>
+
+        <h2 class="h5">Description</h2>
+
+        <p id="equipment-description"
+           class="text-muted">
+        </p>
+
+        <hr>
+
+        <div class="row g-3 my-3">
+
+            <div class="col-md-6">
+                <div class="inventory-box">
+                    <h2 class="h6 text-muted">
+                        Total Quantity
+                    </h2>
+
+                    <p id="total-quantity"
+                       class="display-6 fw-bold mb-0">
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="inventory-box">
+                    <h2 class="h6 text-muted">
+                        Available Quantity
+                    </h2>
+
+                    <p id="available-quantity"
+                       class="display-6 fw-bold mb-0">
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="alert alert-info">
+
+            <h2 class="h6 fw-bold">
+                Borrowing Information
+            </h2>
+
+            <ul class="mb-0">
+                <li>Loan period: 14 days.</li>
+                <li>Each request borrows one unit.</li>
+                <li>Equipment must be returned by its due date.</li>
+            </ul>
+
+        </div>
+
+        <form id="borrow-form">
+
+            {% csrf_token %}
+
+            <div class="form-check mb-3">
+
+                <input type="checkbox"
+                       id="agreement"
+                       class="form-check-input"
+                       required>
+
+                <label for="agreement"
+                       class="form-check-label">
+
+                    I agree to return the equipment
+                    by the specified due date.
+
+                </label>
+
+            </div>
+
+            <button type="submit"
+                    id="borrow-button"
+                    class="btn btn-primary btn-lg"
+                    disabled>
+
+                Borrow Equipment
+
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+
+<script src="{% static 'js/equipment_detail.js' %}"></script>
+
+{% endblock %}

@@ -111,3 +111,37 @@ button:focus-visible {
         transform: none;
     }
 }
+
+/* Equipment details page */
+
+.equipment-detail-card {
+    max-width: 900px;
+    margin: 0 auto;
+    border: none;
+    border-radius: 12px;
+}
+
+.equipment-detail-card h1 {
+    color: #102a43;
+}
+
+.inventory-box {
+    background-color: #f4f6f9;
+    padding: 24px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.inventory-box p {
+    color: #245b91;
+}
+
+#borrow-button {
+    min-width: 200px;
+}
+
+@media (max-width: 576px) {
+    #borrow-button {
+        width: 100%;
+    }
+}
