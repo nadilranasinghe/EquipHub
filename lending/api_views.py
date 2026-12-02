@@ -2,6 +2,14 @@ from django.db.models.deletion import ProtectedError
 from rest_framework import viewsets, status
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
+from rest_framework.decorators import action
+from .serializers import BorrowEquipmentSerializer
+
+from .services import (
+    borrow_equipment,
+    return_equipment,
+    LendingError,
+)
 
 from .models import Category, Equipment, Loan
 from .serializers import (
@@ -98,8 +106,7 @@ class EquipmentViewSet(viewsets.ModelViewSet):
 
 class LoanViewSet(viewsets.ReadOnlyModelViewSet):
     """
-    Allow students to view their own loans.
-    Administrators can view all loans.
+    Provide loan retrieval, borrowing and returning.
     """
 
     serializer_class = LoanSerializer
@@ -127,4 +134,72 @@ class LoanViewSet(viewsets.ReadOnlyModelViewSet):
 
         return queryset.filter(
             user=self.request.user
+        )
+
+    @action(
+        detail=False,
+        methods=["post"],
+        url_path="borrow",
+        serializer_class=BorrowEquipmentSerializer
+    )
+    def borrow(self, request):
+
+        serializer = self.get_serializer(
+            data=request.data
+        )
+
+        serializer.is_valid(raise_exception=True)
+
+        try:
+            loan = borrow_equipment(
+                user=request.user,
+                equipment_id=serializer.validated_data[
+                    "equipment_id"
+                ]
+            )
+
+        except LendingError as error:
+            return Response(
+                {"detail": str(error)},
+                status=status.HTTP_409_CONFLICT
+            )
+
+        return Response(
+            LoanSerializer(loan).data,
+            status=status.HTTP_201_CREATED
+        )
+
+    @action(
+        detail=True,
+        methods=["post"],
+        url_path="return"
+    )
+    def return_loan(self, request, pk=None):
+
+        loan = self.get_object()
+
+        if loan.user_id != request.user.id:
+            return Response(
+                {
+                    "detail":
+                        "You can only return your own loans."
+                },
+                status=status.HTTP_403_FORBIDDEN
+            )
+
+        try:
+            loan = return_equipment(
+                user=request.user,
+                loan_id=loan.pk
+            )
+
+        except LendingError as error:
+            return Response(
+                {"detail": str(error)},
+                status=status.HTTP_409_CONFLICT
+            )
+
+        return Response(
+            LoanSerializer(loan).data,
+            status=status.HTTP_200_OK
         )
