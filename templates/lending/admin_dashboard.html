@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block title %}Admin Dashboard | EquipHub{% endblock %}
+
+{% block content %}
+
+<section class="hero-section">
+
+    <h1 class="fw-bold">
+        Administrator Dashboard
+    </h1>
+
+    <p class="lead mb-0">
+        Manage EquipHub inventory and borrowing records.
+    </p>
+
+</section>
+
+<div class="card feature-card mt-4">
+    <div class="card-body">
+
+        <h2 class="h4">Administration</h2>
+
+        <p>
+            Manage equipment, categories, users
+            and view borrowing records.
+        </p>
+
+        <a href="{% url 'admin:index' %}"
+           class="btn btn-primary">
+            Open Django Administration
+        </a>
+
+    </div>
+</div>
+
+{% endblock %}

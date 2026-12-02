@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block title %}Home | EquipHub{% endblock %}
+
+{% block content %}
+
+<section class="hero-section text-center">
+
+    <h1 class="display-4 fw-bold">
+        Welcome to EquipHub
+    </h1>
+
+    <p class="lead">
+        Your campus equipment lending management system.
+    </p>
+
+    <p>
+        Browse equipment, manage your loans and return
+        borrowed items through one convenient platform.
+    </p>
+
+</section>
+
+<section class="row g-4 mt-4" aria-label="Application features">
+
+    <div class="col-md-4">
+        <article class="card feature-card h-100">
+            <div class="card-body">
+                <h2 class="h4 card-title">Browse Equipment</h2>
+                <p>Explore available laptops, cameras and development kits.</p>
+            </div>
+        </article>
+    </div>
+
+    <div class="col-md-4">
+        <article class="card feature-card h-100">
+            <div class="card-body">
+                <h2 class="h4 card-title">Borrow Equipment</h2>
+                <p>Request available equipment for your projects.</p>
+            </div>
+        </article>
+    </div>
+
+    <div class="col-md-4">
+        <article class="card feature-card h-100">
+            <div class="card-body">
+                <h2 class="h4 card-title">Manage Your Loans</h2>
+                <p>Track active loans, check due dates and return equipment.</p>
+            </div>
+        </article>
+    </div>
+
+</section>
+
+{% endblock %}

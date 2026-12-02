@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard | EquipHub{% endblock %}
+
+{% block content %}
+
+<section class="hero-section">
+
+    <h1 class="fw-bold">
+        Welcome, {{ user.username }}!
+    </h1>
+
+    <p class="lead mb-0">
+        Manage your equipment borrowing activities.
+    </p>
+
+</section>
+
+<div class="row g-4 mt-3">
+
+    <div class="col-md-4">
+        <div class="card feature-card h-100">
+            <div class="card-body">
+                <h2 class="h4">Account Information</h2>
+
+                <p>
+                    <strong>Username:</strong>
+                    {{ user.username }}
+                </p>
+
+                <p>
+                    <strong>Email:</strong>
+                    {{ user.email }}
+                </p>
+
+                <p>
+                    <strong>Role:</strong>
+
+                    {% if user.is_staff %}
+                        Administrator
+                    {% else %}
+                        Student
+                    {% endif %}
+                </p>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card feature-card h-100">
+            <div class="card-body">
+                <h2 class="h4">Equipment Catalogue</h2>
+                <p>Browse and borrow available equipment.</p>
+                <small class="text-muted">Coming soon</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card feature-card h-100">
+            <div class="card-body">
+                <h2 class="h4">My Loans</h2>
+                <p>Manage your active and returned loans.</p>
+                <small class="text-muted">Coming soon</small>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

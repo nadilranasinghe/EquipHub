@@ -1,0 +1,70 @@
+/* Global page styling */
+body {
+    background-color: #f4f6f9;
+    font-family: Arial, sans-serif;
+    color: #212529;
+}
+
+/* Navigation */
+.navbar-brand {
+    font-size: 1.5rem;
+    letter-spacing: 0.5px;
+}
+
+/* Home page hero section */
+.hero-section {
+    background: linear-gradient(135deg, #102a43, #245b91);
+    color: #ffffff;
+    padding: 70px 25px;
+    border-radius: 12px;
+}
+
+/* Reusable feature cards */
+.feature-card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-4px);
+}
+
+.feature-card .card-body {
+    padding: 30px;
+}
+
+.feature-card .card-title {
+    color: #102a43;
+    font-weight: 600;
+}
+
+/* Keyboard accessibility */
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid #e0a800;
+    outline-offset: 3px;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 576px) {
+    .hero-section {
+        padding: 40px 15px;
+    }
+
+    .hero-section h1 {
+        font-size: 2rem;
+    }
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .feature-card {
+        transition: none;
+    }
+
+    .feature-card:hover {
+        transform: none;
+    }
+}

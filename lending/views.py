@@ -1,3 +1,31 @@
 from django.shortcuts import render
+from django.contrib.auth.decorators import login_required
+from django.core.exceptions import PermissionDenied
 
-# Create your views here.
+
+def home(request):
+    """
+    Display the EquipHub home page.
+    """
+    return render(request, "lending/home.html")
+
+
+@login_required
+def dashboard(request):
+    """
+    Display the dashboard for authenticated users.
+    """
+    return render(request, "lending/dashboard.html")
+
+
+@login_required
+def admin_dashboard(request):
+    """
+    Display the administrator-only dashboard.
+    """
+    if not request.user.is_staff:
+        raise PermissionDenied(
+            "You do not have permission to access this page."
+        )
+
+    return render(request, "lending/admin_dashboard.html")
