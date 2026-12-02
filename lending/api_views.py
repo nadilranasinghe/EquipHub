@@ -121,20 +121,21 @@ class LoanViewSet(viewsets.ReadOnlyModelViewSet):
     ]
 
     ordering = ["-borrow_date", "-id"]
-
     def get_queryset(self):
-
+        
         queryset = Loan.objects.select_related(
-            "user",
-            "equipment"
+        "user",
+        "equipment"
         )
-
-        if self.request.user.is_staff:
+        if (
+            self.request.user.is_staff
+            and self.request.query_params.get("mine") != "true"
+        ):
             return queryset
 
         return queryset.filter(
-            user=self.request.user
-        )
+        user=self.request.user
+    )
 
     @action(
         detail=False,

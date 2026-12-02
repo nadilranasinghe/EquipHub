@@ -37,9 +37,9 @@
                     <strong>Role:</strong>
 
                     {% if user.is_staff %}
-                        Administrator
+                    Administrator
                     {% else %}
-                        Student
+                    Student
                     {% endif %}
                 </p>
 
@@ -62,7 +62,9 @@
             <div class="card-body">
                 <h2 class="h4">My Loans</h2>
                 <p>Manage your active and returned loans.</p>
-                <small class="text-muted">Coming soon</small>
+                <a href="{% url 'my_loans' %}" class="btn btn-primary">
+                    View My Loans
+                </a>
             </div>
         </div>
     </div>

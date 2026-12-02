@@ -32,4 +32,5 @@ urlpatterns = [
     views.equipment_detail,
     name="equipment_detail"
     ),   
+    path("my-loans/", views.my_loans, name="my_loans"),
 ]

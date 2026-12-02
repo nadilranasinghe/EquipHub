@@ -47,3 +47,10 @@ def equipment_detail(request, equipment_id):
         "lending/equipment_detail.html",
         {"equipment_id": equipment_id}
     )
+    
+@login_required
+def my_loans(request):
+    """
+    Display the authenticated user's equipment loans.
+    """
+    return render(request, "lending/my_loans.html")

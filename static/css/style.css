@@ -145,3 +145,50 @@ button:focus-visible {
         width: 100%;
     }
 }
+
+/* My Loans dashboard */
+
+.loan-summary-card,
+.loan-card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.loan-summary-card .card-body {
+    padding: 24px;
+}
+
+.loan-card .card-body {
+    padding: 24px;
+}
+
+.loan-card h2 {
+    color: #102a43;
+}
+
+.loan-card .badge {
+    font-size: 0.85rem;
+}
+
+.loan-card p {
+    color: #475569;
+}
+
+.loan-card strong {
+    color: #212529;
+}
+
+#status-filter {
+    max-width: 350px;
+}
+
+@media (max-width: 576px) {
+    #status-filter {
+        max-width: 100%;
+    }
+
+    .loan-card .btn {
+        width: 100%;
+    }
+}
