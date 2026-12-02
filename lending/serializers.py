@@ -1,5 +1,7 @@
 from rest_framework import serializers
 from .models import Category, Equipment, Loan
+from django.db import transaction
+from django.db.models import F
 
 
 class CategorySerializer(serializers.ModelSerializer):
@@ -84,26 +86,6 @@ class EquipmentSerializer(serializers.ModelSerializer):
 
         return value
 
-    def validate(self, data):
-        if self.instance is not None:
-            borrowed_quantity = (
-                self.instance.total_quantity
-                - self.instance.available_quantity
-            )
-
-            new_total = data.get(
-                "total_quantity",
-                self.instance.total_quantity
-            )
-
-            if new_total < borrowed_quantity:
-                raise serializers.ValidationError({
-                    "total_quantity":
-                        "Total quantity cannot be less than "
-                        "the number of borrowed units."
-                })
-
-        return data
 
     def create(self, validated_data):
         validated_data["available_quantity"] = (
@@ -112,22 +94,44 @@ class EquipmentSerializer(serializers.ModelSerializer):
 
         return super().create(validated_data)
 
+    @transaction.atomic
     def update(self, instance, validated_data):
-        borrowed_quantity = (
-            instance.total_quantity
-            - instance.available_quantity
-        )
+        """
+        Update equipment while preserving inventory consistency.
+        Prevent concurrent updates from overwriting availability.
+        """
 
-        new_total = validated_data.get(
-            "total_quantity",
-            instance.total_quantity
-        )
+        queryset = Equipment.objects.filter(pk=instance.pk)
 
-        validated_data["available_quantity"] = (
-            new_total - borrowed_quantity
-        )
+        if "total_quantity" in validated_data:
 
-        return super().update(instance, validated_data)
+            new_total = validated_data["total_quantity"]
+
+            queryset = queryset.filter(
+                total_quantity__lte=F("available_quantity") + new_total
+            )
+
+            validated_data["available_quantity"] = (
+                F("available_quantity")
+                + new_total
+                - F("total_quantity")
+            )
+
+        if validated_data:
+
+            updated = queryset.update(**validated_data)
+
+            if updated == 0:
+                raise serializers.ValidationError({
+                    "total_quantity": (
+                        "Equipment no longer exists or total quantity "
+                        "cannot be less than the number of borrowed units."
+                    )
+                })
+
+        instance.refresh_from_db()
+
+        return instance
 
 
 class LoanSerializer(serializers.ModelSerializer):

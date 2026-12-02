@@ -153,6 +153,24 @@ LOGOUT_REDIRECT_URL = "home"
 SESSION_COOKIE_HTTPONLY = True
 SESSION_COOKIE_SAMESITE = "Lax"
 CSRF_COOKIE_SAMESITE = "Lax" 
+CSRF_COOKIE_HTTPONLY = True
+
+SESSION_COOKIE_AGE = 3600
+
+# Browser security
+
+SECURE_CONTENT_TYPE_NOSNIFF = True
+
+X_FRAME_OPTIONS = "DENY"
+
+SECURE_REFERRER_POLICY = "same-origin"
+
+# Production HTTPS security
+
+if not DEBUG:
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+    SECURE_SSL_REDIRECT = True
 
 # Django REST Framework configuration
 
@@ -176,3 +194,5 @@ REST_FRAMEWORK = {
 
     "PAGE_SIZE": 6,
 }
+import os
+from dotenv import load_dotenv
