@@ -4,7 +4,9 @@ from django.core.exceptions import PermissionDenied
 from django.db.models import Sum
 from django.utils import timezone
 from .models import Category, Equipment, Loan
-
+from django.shortcuts import redirect
+from django.contrib import messages
+from .forms import RegisterForm
 
 def home(request):
     """
@@ -137,4 +139,41 @@ def manage_loans(request):
         request,
         "lending/manage_loans.html",
         {"loans": loans}
+    )
+def register(request):
+    """
+    Allow new users to create a student account.
+    """
+
+    if request.user.is_authenticated:
+        return redirect("dashboard")
+
+    if request.method == "POST":
+
+        form = RegisterForm(request.POST)
+
+        if form.is_valid():
+
+            user = form.save(commit=False)
+
+            user.is_staff = False
+            user.is_superuser = False
+
+            user.save()
+
+            messages.success(
+                request,
+                "Account created successfully. Please log in."
+            )
+
+            return redirect("login")
+
+    else:
+
+        form = RegisterForm()
+
+    return render(
+        request,
+        "registration/register.html",
+        {"form": form}
     )

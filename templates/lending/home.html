@@ -4,7 +4,7 @@
 
 {% block content %}
 
-<section class="hero-section text-center">
+<section class="hero-section text-center mb-5">
 
     <h1 class="display-4 fw-bold">
         Welcome to EquipHub
@@ -15,41 +15,80 @@
     </p>
 
     <p>
-        Browse equipment, manage your loans and return
-        borrowed items through one convenient platform.
+        Browse equipment, manage your loans and return borrowed
+        items through one convenient platform.
     </p>
 
 </section>
 
-<section class="row g-4 mt-4" aria-label="Application features">
+<div class="row g-4">
+
+    <!-- Browse Equipment -->
 
     <div class="col-md-4">
-        <article class="card feature-card h-100">
-            <div class="card-body">
-                <h2 class="h4 card-title">Browse Equipment</h2>
-                <p>Explore available laptops, cameras and development kits.</p>
+        <a href="{% url 'catalogue' %}"
+           class="home-tile">
+
+            <div class="card h-100 feature-card">
+                <div class="card-body">
+
+                    <h3>Browse Equipment</h3>
+
+                    <p>
+                        Explore available laptops, cameras
+                        and development kits.
+                    </p>
+
+                </div>
             </div>
-        </article>
+
+        </a>
     </div>
+
+    <!-- Borrow Equipment -->
 
     <div class="col-md-4">
-        <article class="card feature-card h-100">
-            <div class="card-body">
-                <h2 class="h4 card-title">Borrow Equipment</h2>
-                <p>Request available equipment for your projects.</p>
+        <a href="{% url 'catalogue' %}"
+           class="home-tile">
+
+            <div class="card h-100 feature-card">
+                <div class="card-body">
+
+                    <h3>Borrow Equipment</h3>
+
+                    <p>
+                        Request available equipment
+                        for your projects.
+                    </p>
+
+                </div>
             </div>
-        </article>
+
+        </a>
     </div>
+
+    <!-- Manage Your Loans -->
 
     <div class="col-md-4">
-        <article class="card feature-card h-100">
-            <div class="card-body">
-                <h2 class="h4 card-title">Manage Your Loans</h2>
-                <p>Track active loans, check due dates and return equipment.</p>
+        <a href="{% url 'my_loans' %}"
+           class="home-tile">
+
+            <div class="card h-100 feature-card">
+                <div class="card-body">
+
+                    <h3>Manage Your Loans</h3>
+
+                    <p>
+                        Track active loans, check due dates
+                        and return equipment.
+                    </p>
+
+                </div>
             </div>
-        </article>
+
+        </a>
     </div>
 
-</section>
+</div>
 
 {% endblock %}

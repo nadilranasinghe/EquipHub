@@ -50,4 +50,5 @@ urlpatterns = [
         views.manage_loans,
         name="manage_loans"
     ),
+    path("register/", views.register, name="register"),
 ]

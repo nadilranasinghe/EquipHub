@@ -722,3 +722,148 @@ class InventoryConsistencyTests(TestDataMixin, TestCase):
 
         self.assertEqual(active_loans, 1)
         
+class RegistrationTests(TestDataMixin, TestCase):
+    """
+    Verify new user registration, validation and security.
+    """
+
+    def setUp(self):
+        self.registration_data = {
+            "username": "newstudent",
+            "first_name": "Test",
+            "last_name": "Student",
+            "email": "newstudent@example.com",
+            "password1": "EquipHubSecure2026!",
+            "password2": "EquipHubSecure2026!"
+        }
+
+    # REG-01
+    def test_registration_page_accessible(self):
+
+        response = self.client.get("/register/")
+
+        self.assertEqual(response.status_code, 200)
+
+    # REG-02
+    def test_successful_registration(self):
+
+        response = self.client.post(
+            "/register/",
+            self.registration_data
+        )
+
+        self.assertRedirects(response, "/login/")
+
+        user = User.objects.get(username="newstudent")
+
+        self.assertEqual(user.email, "newstudent@example.com")
+
+        self.assertTrue(
+            user.check_password("EquipHubSecure2026!")
+        )
+
+    # REG-03
+    def test_duplicate_username_rejected(self):
+
+        self.registration_data["username"] = self.student.username
+
+        response = self.client.post(
+            "/register/",
+            self.registration_data
+        )
+
+        self.assertEqual(response.status_code, 200)
+
+        self.assertIn(
+            "username",
+            response.context["form"].errors
+        )
+
+    # REG-04
+    def test_duplicate_email_rejected(self):
+
+        self.student.email = "existing@example.com"
+        self.student.save()
+
+        self.registration_data["email"] = "existing@example.com"
+
+        response = self.client.post(
+            "/register/",
+            self.registration_data
+        )
+
+        self.assertEqual(response.status_code, 200)
+
+        self.assertIn(
+            "email",
+            response.context["form"].errors
+        )
+
+        self.assertFalse(
+            User.objects.filter(username="newstudent").exists()
+        )
+
+    # REG-05
+    def test_weak_password_rejected(self):
+
+        self.registration_data["password1"] = "123"
+        self.registration_data["password2"] = "123"
+
+        response = self.client.post(
+            "/register/",
+            self.registration_data
+        )
+
+        self.assertEqual(response.status_code, 200)
+
+        self.assertFalse(
+            User.objects.filter(username="newstudent").exists()
+        )
+
+    # REG-06
+    def test_mismatched_passwords_rejected(self):
+
+        self.registration_data["password2"] = "DifferentPassword123!"
+
+        response = self.client.post(
+            "/register/",
+            self.registration_data
+        )
+
+        self.assertEqual(response.status_code, 200)
+
+        self.assertIn(
+            "password2",
+            response.context["form"].errors
+        )
+
+        self.assertFalse(
+            User.objects.filter(username="newstudent").exists()
+        )
+
+    # REG-07
+    def test_registration_cannot_grant_admin_privileges(self):
+
+        self.registration_data["is_staff"] = True
+        self.registration_data["is_superuser"] = True
+
+        response = self.client.post(
+            "/register/",
+            self.registration_data
+        )
+
+        self.assertRedirects(response, "/login/")
+
+        user = User.objects.get(username="newstudent")
+
+        self.assertFalse(user.is_staff)
+        self.assertFalse(user.is_superuser)
+
+    # REG-08
+    def test_authenticated_user_redirected_from_registration(self):
+
+        self.client.force_login(self.student)
+
+        response = self.client.get("/register/")
+
+        self.assertRedirects(response, "/dashboard/")
