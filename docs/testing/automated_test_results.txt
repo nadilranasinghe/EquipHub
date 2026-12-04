@@ -66,7 +66,7 @@ test_successful_registration (lending.tests.RegistrationTests) ... ok
 test_weak_password_rejected (lending.tests.RegistrationTests) ... ok
 
 ----------------------------------------------------------------------
-Ran 38 tests in 5.105s
+Ran 38 tests in 5.149s
 
 OK
 Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
