@@ -1,0 +1,75 @@
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+
+Found 38 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: django_filters, messages, rest_framework, staticfiles
+  Apply all migrations: admin, auth, contenttypes, lending, sessions
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying auth.0001_initial... OK
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying lending.0001_initial... OK
+test_admin_can_access_admin_dashboard (lending.tests.AuthenticationTests) ... ok
+test_authenticated_equipment_access (lending.tests.AuthenticationTests) ... ok
+test_student_cannot_access_admin_dashboard (lending.tests.AuthenticationTests) ... ok
+test_student_cannot_create_equipment (lending.tests.AuthenticationTests) ... ok
+test_student_cannot_delete_equipment (lending.tests.AuthenticationTests) ... ok
+test_student_cannot_update_equipment (lending.tests.AuthenticationTests) ... ok
+test_unauthenticated_borrowing_rejected (lending.tests.AuthenticationTests) ... ok
+test_unauthenticated_equipment_access (lending.tests.AuthenticationTests) ... ok
+test_admin_can_create_category (lending.tests.EquipmentCRUDTests) ... ok
+test_admin_can_create_equipment (lending.tests.EquipmentCRUDTests) ... ok
+test_admin_can_delete_unused_equipment (lending.tests.EquipmentCRUDTests) ... ok
+test_admin_can_update_equipment (lending.tests.EquipmentCRUDTests) ... ok
+test_category_with_equipment_cannot_be_deleted (lending.tests.EquipmentCRUDTests) ... ok
+test_equipment_with_loan_history_cannot_be_deleted (lending.tests.EquipmentCRUDTests) ... ok
+test_invalid_equipment_name_rejected (lending.tests.EquipmentCRUDTests) ... ok
+test_negative_quantity_rejected (lending.tests.EquipmentCRUDTests) ... ok
+test_inventory_cannot_be_overborrowed (lending.tests.InventoryConsistencyTests) ... ok
+test_inventory_cannot_be_reduced_below_active_loans (lending.tests.InventoryConsistencyTests) ... ok
+test_inventory_update_preserves_borrowed_quantity (lending.tests.InventoryConsistencyTests) ... ok
+test_stale_inventory_update_preserves_new_loan (lending.tests.InventoryConsistencyTests) ... ok
+test_admin_can_view_all_loans (lending.tests.LoanWorkflowTests) ... ok
+test_duplicate_return_rejected (lending.tests.LoanWorkflowTests) ... ok
+test_invalid_equipment_id_rejected (lending.tests.LoanWorkflowTests) ... ok
+test_loan_period_is_fourteen_days (lending.tests.LoanWorkflowTests) ... ok
+test_nonexistent_equipment_rejected (lending.tests.LoanWorkflowTests) ... ok
+test_out_of_stock_borrowing_rejected (lending.tests.LoanWorkflowTests) ... ok
+test_student_cannot_return_another_users_loan (lending.tests.LoanWorkflowTests) ... ok
+test_student_only_sees_own_loans (lending.tests.LoanWorkflowTests) ... ok
+test_successful_borrowing (lending.tests.LoanWorkflowTests) ... ok
+test_successful_return (lending.tests.LoanWorkflowTests) ... ok
+test_authenticated_user_redirected_from_registration (lending.tests.RegistrationTests) ... ok
+test_duplicate_email_rejected (lending.tests.RegistrationTests) ... ok
+test_duplicate_username_rejected (lending.tests.RegistrationTests) ... ok
+test_mismatched_passwords_rejected (lending.tests.RegistrationTests) ... ok
+test_registration_cannot_grant_admin_privileges (lending.tests.RegistrationTests) ... ok
+test_registration_page_accessible (lending.tests.RegistrationTests) ... ok
+test_successful_registration (lending.tests.RegistrationTests) ... ok
+test_weak_password_rejected (lending.tests.RegistrationTests) ... ok
+
+----------------------------------------------------------------------
+Ran 38 tests in 5.105s
+
+OK
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+
+  Applying sessions.0001_initial... OK
+System check identified no issues (0 silenced).
